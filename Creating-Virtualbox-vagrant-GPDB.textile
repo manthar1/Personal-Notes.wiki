@@ -6,4 +6,56 @@ brew update
 brew install git  
 brew install cask vagrant
 
+after download go-gpdb
+cd go-gpdb
+
+manthar@manthar-a01 go-gpdb % vagrant up
+
+UAA_API_TOKEN Environment Variable Not Found...
+A NULL entry will deploy, but a token is required for authentication.
+
+UAA API TOKEN:                     --> need to get UAA_API_TOKEN
+
+***
+So go to network.pivotal.io
+
+Log in, click your username in the top right , Edit profile
+
+At the bottom there is the token
+***
+Then edit Vagrantfile and change "" to "<token retrieved from site" in line:
+          @pivnet_token = ENV['UAA_API_TOKEN'] || ""
+
+Then "vagrant up"... you might get this error...
+
+manthar@manthar-a01 go-gpdb % vagrant up
+
+UAA_API_TOKEN Environment Variable Not Found...
+A NULL entry will deploy, but a token is required for authentication.
+
+UAA API TOKEN: PGfx2HYicP-CbACAWnY-
+
+UAA_API_TOKEN: PGfx2HYicP-CbACAWnY-
+Master Hostname: gpdb-m
+Master IP: 192.168.99.100
+
+Segments Hosts: 0
+Bringing machine 'gpdb-m' up with 'virtualbox' provider...
+==> gpdb-m: Box 'bento/centos-7.5' could not be found. Attempting to find and install...
+    gpdb-m: Box Provider: virtualbox
+    gpdb-m: Box Version: >= 0
+==> gpdb-m: Loading metadata for box 'bento/centos-7.5'
+    gpdb-m: URL: https://vagrantcloud.com/bento/centos-7.5
+==> gpdb-m: Adding box 'bento/centos-7.5' (v201808.24.0) for provider: virtualbox
+    gpdb-m: Downloading: https://vagrantcloud.com/bento/boxes/centos-7.5/versions/201808.24.0/providers/virtualbox.box
+==> gpdb-m: Successfully added box 'bento/centos-7.5' (v201808.24.0) for 'virtualbox'!
+There are errors in the configuration of this machine. Please fix
+the following errors and try again:
+
+vm:
+* The 'hosts' provisioner could not be found.
+
+If so, run following command: vagrant plugin install vagrant-hosts
+
+vagrant up
 
